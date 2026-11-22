@@ -406,6 +406,7 @@ def cancel(tokens):
     except Exception as e:
         print("Please try again")
         return
+    
     if reservation is None:
         print(f"Appointment ID {rid} does not exist")
         return
@@ -426,7 +427,7 @@ def cancel(tokens):
             print(f"Appointment ID {rid} has been successfully canceled")
             return
         else:
-            print(f"Appointment ID {rid} does not exist")
+            print("Please try again")
             return
 
     elif current_patient is not None:
@@ -442,11 +443,8 @@ def cancel(tokens):
             print(f"Appointment ID {rid} has been successfully canceled")
             return
         else:
-            print(f"Appointment ID {rid} does not exist")
+            print("Please try again")
             return
-    else:
-        print(f"Appointment ID {rid} does not exist")
-        return
 
 
 def add_doses(tokens):
