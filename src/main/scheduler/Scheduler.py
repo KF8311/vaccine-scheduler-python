@@ -262,7 +262,7 @@ def search_caregiver_schedule(tokens):
 
     date = tokens[1]
     try:
-        datetime.strptime(date, "%Y-%m-%d")
+        datetime.datetime.strptime(date, "%Y-%m-%d")
     except ValueError:
         print("Please try again")
         return

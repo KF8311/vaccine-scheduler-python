@@ -4,7 +4,6 @@ import io
 import os
 from pathlib import Path
 import sys
-import tempfile
 import unittest
 
 # Resolve .../src relative to this test file.
@@ -63,8 +62,9 @@ def run_cmd(scheduler_mod, command_line: str) -> str:
 class TestVaccineScheduler(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp_dir = tempfile.TemporaryDirectory()
-        cls.test_db_path = str(Path(cls.tmp_dir.name) / "hw6.db")
+        # Keep the test database inside the project workspace so SQLite can
+        # create it in restricted environments that block system temp paths.
+        cls.test_db_path = str(SCHEDULER_DIR / "test_hw6.db")
         os.environ["DBPATH"] = cls.test_db_path
 
         if str(SRC_DIR) not in sys.path:
@@ -95,7 +95,8 @@ class TestVaccineScheduler(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.tmp_dir.cleanup()
+        if os.path.exists(cls.test_db_path):
+            os.remove(cls.test_db_path)
 
     def setUp(self):
         # Fresh schema + clean seeded data before every test
