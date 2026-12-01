@@ -135,7 +135,7 @@ class TestVaccineScheduler(unittest.TestCase):
         run_cmd(self.scheduler_mod, "login_patient p1 123456")
         out = run_cmd(self.scheduler_mod, "search_caregiver_schedule 2026-12-03")
         expected = "\n".join([
-            "Caregiver:",
+            "Caregivers:",
             "c1",
             "c2",
             "Vaccines:",
@@ -165,7 +165,7 @@ class TestVaccineScheduler(unittest.TestCase):
 
         # c1 should no longer be available on 2026-12-03; only c2 remains
         sched_out = run_cmd(self.scheduler_mod, "search_caregiver_schedule 2026-12-03")
-        self.assertIn("Caregiver:\nc2\nVaccines:", sched_out)
+        self.assertIn("Caregivers:\nc2\nVaccines:", sched_out)
 
         # Seeded reservation is (1, '2026-12-02', 'p1', 'c1', 'covid'), plus new one
         appts_out = run_cmd(self.scheduler_mod, "show_appointments")
@@ -194,7 +194,7 @@ class TestVaccineScheduler(unittest.TestCase):
         self.assertEqual(
             sched_out,
             "\n".join([
-                "Caregiver:",
+                "Caregivers:",
                 "c1",
                 "Vaccines:",
                 "covid 6",

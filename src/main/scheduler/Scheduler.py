@@ -262,6 +262,12 @@ def search_caregiver_schedule(tokens):
 
     date = tokens[1]
     try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        print("Please try again")
+        return
+
+    try:
         availabilities = Availability.get_by_date(date)
     except sqlite3.Error as e:
         print("Please try again")
@@ -280,9 +286,9 @@ def search_caregiver_schedule(tokens):
         return
 
     # check availability and vaccine availability
-    print("Caregiver:")
+    print("Caregivers:")
     if len(availabilities) == 0:
-        print("No caregivers available")
+        print("No caregiver is available")
     else:
         for availability in availabilities:
             print(f"{availability.caretaker_username}")
@@ -331,7 +337,7 @@ def reserve(tokens):
 
     # check availability and vaccine availability
     if len(availabilities) == 0:
-        print("No caregivers available")
+        print("No caregiver is available")
     elif vaccine is None or vaccine.available_doses <= 0:
         print("Not enough available doses")
     else:
@@ -391,7 +397,7 @@ def cancel(tokens):
         print("Please login first")
         return
 
-    # check 2: the length for tokens need to be exactly 3 to include all information (with the operation name)
+    # check 2: the length for tokens need to be exactly 2 to include all information (with the operation name)
     if len(tokens) != 2:
         print("Please try again")
         return
@@ -406,7 +412,7 @@ def cancel(tokens):
     except Exception as e:
         print("Please try again")
         return
-    
+
     if reservation is None:
         print(f"Appointment ID {rid} does not exist")
         return
@@ -517,7 +523,7 @@ def show_appointments(tokens):
             print("Please try again")
             return
         if len(reservations) == 0:
-            print("No appointments found")
+            print("No appointments scheduled")
             return
         for r in reservations:
             print(f"{r.rid} {r.vaccine_name} {r.time} {r.caretaker_username}")
@@ -594,7 +600,16 @@ def start():
             ValueError("Please try again!")
             continue
         # Pass password without lowercasing it
-        if tokens[0] in ("create_patient", "create_caregiver", "login_patient", "login_caregiver") and len(tokens) >= 3:
+        if (
+            tokens[0]
+            in (
+                "create_patient",
+                "create_caregiver",
+                "login_patient",
+                "login_caregiver",
+            )
+            and len(tokens) >= 3
+        ):
             tokens[2] = response.strip().split()[2]
         operation = tokens[0]
         if operation == "create_patient":
@@ -611,7 +626,7 @@ def start():
             reserve(tokens)
         elif operation == "upload_availability":
             upload_availability(tokens)
-        elif operation == cancel:
+        elif operation == "cancel":
             cancel(tokens)
         elif operation == "add_doses":
             add_doses(tokens)
