@@ -10,6 +10,10 @@ env/
 # Logs
 *.log
 
+# Local SQLite databases
+database/*.db
+src/main/scheduler/*.db
+
 # IDE settings
 .vscode/
 .idea/
