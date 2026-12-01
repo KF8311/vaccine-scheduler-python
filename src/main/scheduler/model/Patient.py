@@ -65,4 +65,4 @@ class Patient:
         finally:
             cm.close_connection()
 
-    
+  
