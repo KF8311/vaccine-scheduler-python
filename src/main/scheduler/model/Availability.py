@@ -46,6 +46,7 @@ class Availability:
             SELECT *
             FROM Availabilities
             WHERE Time LIKE ?
+            ORDER BY Username ASC
         """
         try:
             cursor.execute(get_availabilities, (f"{date}%",))

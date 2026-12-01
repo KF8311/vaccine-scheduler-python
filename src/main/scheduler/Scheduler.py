@@ -288,7 +288,7 @@ def search_caregiver_schedule(tokens):
     # check availability and vaccine availability
     print("Caregivers:")
     if len(availabilities) == 0:
-        print("No caregiver is available")
+        print("No caregivers available")
     else:
         for availability in availabilities:
             print(f"{availability.caretaker_username}")
