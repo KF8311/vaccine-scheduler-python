@@ -64,11 +64,26 @@ class Reservation:
             conn = cm.create_connection()
             cursor = conn.cursor()
 
-            add_reservation = "INSERT INTO Reservations VALUES (?, ?, ?, ?, ?)"
             try:
-                cursor.execute(add_reservation, (self.rid, self.time, self.patient_username, self.vaccine_name, self.caretaker_username))
                 if self.rid is None:
+                    add_reservation = """
+                        INSERT INTO Reservations (Time, pname, vname, cname)
+                        VALUES (?, ?, ?, ?)
+                    """
+                    cursor.execute(
+                        add_reservation,
+                        (self.time, self.patient_username, self.vaccine_name, self.caretaker_username),
+                    )
                     self.rid = cursor.lastrowid
+                else:
+                    add_reservation = """
+                        INSERT INTO Reservations (rid, Time, pname, vname, cname)
+                        VALUES (?, ?, ?, ?, ?)
+                    """
+                    cursor.execute(
+                        add_reservation,
+                        (self.rid, self.time, self.patient_username, self.vaccine_name, self.caretaker_username),
+                    )
                 # you must call commit() to persist your data if you don't set autocommit to True
                 conn.commit()
             except sqlite3.Error:

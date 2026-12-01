@@ -25,7 +25,7 @@ CREATE TABLE Vaccines (
 );
 
 CREATE TABLE Reservations (
-    rid INTEGER PRIMARY KEY,
+    rid INTEGER PRIMARY KEY AUTOINCREMENT,
     Time date,
     pname varchar(255) REFERENCES Patients,
     vname varchar(255) REFERENCES Vaccines,
